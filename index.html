@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ကိုယ့်ကို ချစ်လား ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex;
+  justify-content: center; align-items: center;
+  background: linear-gradient(135deg,#ffb6d9,#ffcce5,#ffe6f2);
+  font-family: Arial, sans-serif; overflow: hidden;
+}
+.card {
+  background: white; width: 90%; max-width: 380px;
+  padding: 35px 20px; border-radius: 25px; text-align: center;
+  box-shadow: 0 10px 35px #d94c8c55;
+}
+.heart { font-size: 65px; animation: beat 1s infinite; }
+@keyframes beat { 50% { transform: scale(1.2); } }
+h2 { color: #e84393; }
+p { color: #777; font-size: 17px; }
+button {
+  border: 0; padding: 13px 25px; border-radius: 30px;
+  font-size: 17px; cursor: pointer; margin: 10px;
+}
+#yes { background: #ff4f9a; color: white; }
+#no { background: #ddd; color: #444; position: relative; }
+#result { color: #ff3390; font-size: 22px; font-weight: bold; margin-top: 25px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">💗</div>
+  <h2>မင်းကို မေးစရာလေးရှိတယ် 🥺</h2>
+  <p>ကိုယ့်ကို ချစ်လားဟင် ❤️</p>
+  <button id="yes" onclick="love()">ချစ်တယ် ❤️</button>
+  <button id="no">မချစ်ဘူး 🙄</button>
+  <div id="result"></div>
+</div>
+<script>
+const no = document.getElementById("no");
+function runAway() {
+  no.style.position = "fixed";
+  no.style.left = Math.max(0, Math.random() * (window.innerWidth - no.offsetWidth)) + "px";
+  no.style.top = Math.max(0, Math.random() * (window.innerHeight - no.offsetHeight)) + "px";
+}
+no.addEventListener("mouseover", runAway);
+no.addEventListener("touchstart", function(e) { e.preventDefault(); runAway(); }, {passive:false});
+function love() {
+  document.getElementById("result").innerHTML =
+    "ကိုယ်လည်း အရမ်းချစ်တယ်နော် 😘💗<br>Forever Together 💍";
+  no.style.display = "none";
+  document.querySelector("p").innerHTML = "အဖြေမှန်လေး ရသွားပြီ 🥰";
+}
+</script>
+</body>
+</html>
