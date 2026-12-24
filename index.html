@@ -57,10 +57,11 @@ p{font-size:17px}
  flex-direction:row;
  justify-content:center;
  align-items:center;
- gap:6px;
+ gap:10px;
  width:100%;
  margin-top:25px;
  min-height:70px;
+ position:relative;
 }
 
 button{
@@ -77,16 +78,16 @@ button{
 .yes{
  background:#ff4081;
  color:white;
- flex:0 0 auto;
+ position:relative;
+ flex-shrink:0;
 }
 
 .no{
  background:#eee;
  color:#555;
- flex:0 0 auto;
  position:relative;
- z-index:10;
- transition:left .16s ease-out,top .16s ease-out;
+ flex-shrink:0;
+ z-index:100;
 }
 
 button:disabled{opacity:.5}
@@ -123,7 +124,7 @@ button:disabled{opacity:.5}
 
  <p>အမှန်အတိုင်း ဖြေပေးနော် 🥺❤️</p>
 
- <div class="buttons" id="buttons">
+ <div class="buttons">
   <button class="yes" id="yesBtn" disabled>မငြင်းဘူး</button>
   <button class="no" id="noBtn" disabled>ငြင်းတယ်</button>
  </div>
@@ -131,7 +132,6 @@ button:disabled{opacity:.5}
  <div id="status">ချိတ်ဆက်နေပါတယ်...</div>
 
 </div>
-
 
 <div class="card" id="page2">
 
@@ -150,7 +150,6 @@ button:disabled{opacity:.5}
  <div id="status2">Live ချိတ်ဆက်ပြီးပါပြီ ❤️</div>
 
 </div>
-
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -171,7 +170,6 @@ const firebaseConfig={
 firebase.initializeApp(firebaseConfig);
 
 const db=firebase.database();
-
 const room="loveRooms/love-7f3c9a2e";
 
 const yesBtn=document.getElementById("yesBtn");
@@ -183,7 +181,6 @@ const statusText=document.getElementById("status");
 function showPage2(){
  page1.style.display="none";
  page2.style.display="flex";
- noBtn.style.display="none";
 }
 
 function runAway(){
@@ -207,11 +204,10 @@ function runAway(){
  let tries=0;
 
  do{
-  x=margin+Math.random()*Math.max(0,maxX-margin);
-  y=margin+Math.random()*Math.max(0,maxY-margin);
+  x=margin+Math.random()*(maxX-margin);
+  y=margin+Math.random()*(maxY-margin);
   tries++;
- }
- while(
+ }while(
   Math.hypot(x-old.left,y-old.top)<170&&tries<40
  );
 
@@ -221,41 +217,41 @@ function runAway(){
  noBtn.style.zIndex="100";
 }
 
-noBtn.addEventListener("pointerdown",e=>{
+noBtn.addEventListener("pointerdown",function(e){
  e.preventDefault();
  runAway();
 });
 
-noBtn.addEventListener("pointerenter",e=>{
- if(e.pointerType==="mouse")runAway();
+noBtn.addEventListener("pointerenter",function(e){
+ if(e.pointerType==="mouse"){
+  runAway();
+ }
 });
 
-yesBtn.addEventListener("click",()=>{
+yesBtn.addEventListener("click",function(){
 
  yesBtn.disabled=true;
 
  db.ref(room+"/answer").set({
   choice:"yes",
   updatedAt:Date.now()
- }).catch(error=>{
+ }).catch(function(error){
 
   yesBtn.disabled=false;
-
-  statusText.textContent=
-   "အဖြေမပို့နိုင်ပါ: "+error.message;
+  statusText.textContent="အဖြေမပို့နိုင်ပါ: "+error.message;
 
  });
 
 });
 
-firebase.auth().signInAnonymously().then(()=>{
+firebase.auth().signInAnonymously().then(function(){
 
  statusText.textContent="Live ချိတ်ဆက်ပြီးပါပြီ ❤️";
 
  yesBtn.disabled=false;
  noBtn.disabled=false;
 
- db.ref(room+"/answer").on("value",snapshot=>{
+ db.ref(room+"/answer").on("value",function(snapshot){
 
   const data=snapshot.val();
 
@@ -263,17 +259,15 @@ firebase.auth().signInAnonymously().then(()=>{
    showPage2();
   }
 
- },error=>{
+ },function(error){
 
-  statusText.textContent=
-   "ဖတ်လို့မရပါ: "+error.message;
+  statusText.textContent="ဖတ်လို့မရပါ: "+error.message;
 
  });
 
-}).catch(error=>{
+}).catch(function(error){
 
- statusText.textContent=
-  "ချိတ်ဆက်မှု မအောင်မြင်ပါ: "+error.message;
+ statusText.textContent="ချိတ်ဆက်မှု မအောင်မြင်ပါ: "+error.message;
 
 });
 
