@@ -5,48 +5,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ချစ်လား ❤️</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg,#ffb6c9,#ffe1eb);
   font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
+  background: linear-gradient(135deg,#ffb6c9,#ffe1eb);
   color: #a00045;
+  overflow: hidden;
 }
 
 .card {
-  width: 360px;
-  max-width: 94%;
-  padding: 28px 18px;
+  width: 92%;
+  max-width: 390px;
+  min-height: 580px;
+  padding: 30px 18px;
   background: white;
-  border-radius: 25px;
+  border-radius: 30px;
   box-shadow: 0 8px 25px #d66a8b55;
+  position: relative;
 }
 
-.heart { font-size: 65px; }
+.heart {
+  font-size: 70px;
+}
 
-h1 { font-size: 24px; }
+h1 {
+  font-size: 24px;
+  line-height: 1.8;
+}
+
+p {
+  font-size: 17px;
+}
 
 .playarea {
   position: relative;
-  height: 145px;
-  margin-top: 20px;
+  height: 150px;
+  margin-top: 25px;
 }
 
 button {
   border: 0;
-  border-radius: 30px;
-  padding: 14px 22px;
-  font-size: 17px;
+  border-radius: 35px;
+  padding: 15px 25px;
+  font-size: 18px;
   font-weight: bold;
   white-space: nowrap;
-  touch-action: manipulation;
+  cursor: pointer;
 }
 
 .yes {
@@ -55,49 +70,70 @@ button {
   top: 10px;
   background: #ff4081;
   color: white;
+  z-index: 2;
 }
 
 .no {
-  position: absolute;
-  left: 53%;
-  top: 10px;
+  position: fixed;
+  left: 55%;
+  top: 55%;
   background: #eee;
   color: #555;
-  transition: left .18s, top .18s;
+  z-index: 10;
+  transition:
+    left 0.16s ease-out,
+    top 0.16s ease-out;
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: 0.5;
 }
 
 #answer {
-  margin-top: 15px;
-  font-size: 19px;
+  margin-top: 45px;
+  font-size: 21px;
   font-weight: bold;
+  line-height: 1.8;
+  min-height: 90px;
 }
 
 #status {
-  margin-top: 15px;
-  font-size: 13px;
+  margin-top: 20px;
+  font-size: 14px;
   color: #777;
 }
 </style>
 </head>
+
 <body>
 
 <div class="card">
+
   <div class="heart">❤️</div>
+
   <h1>ဟိတ်ကောင်မလေး ချစ်တယ်ပြောရင် ငြင်းမှာလား?</h1>
+
   <p>အမှန်အတိုင်း ဖြေပေးနော် 🥺❤️</p>
 
-  <div class="playarea" id="playarea">
-    <button class="yes" id="yesBtn" disabled>မငြင်းဘူး</button>
-    <button class="no" id="noBtn" disabled>ငြင်းတယ်</button>
+  <div class="playarea">
+    <button class="yes" id="yesBtn" disabled>
+      မငြင်းဘူး
+    </button>
   </div>
 
-  <div id="answer">အဖြေကို စောင့်နေပါတယ် 💗</div>
-  <div id="status">ချိတ်ဆက်နေပါတယ်...</div>
+  <div id="answer">
+    အဖြေကို စောင့်နေပါတယ် 💗
+  </div>
+
+  <div id="status">
+    ချိတ်ဆက်နေပါတယ်...
+  </div>
+
 </div>
+
+<button class="no" id="noBtn" disabled>
+  ငြင်းတယ်
+</button>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -121,67 +157,101 @@ const room = "loveRooms/love-7f3c9a2e";
 
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
-const area = document.getElementById("playarea");
 const answer = document.getElementById("answer");
 const status = document.getElementById("status");
 
-function sendAnswer(choice) {
+// ခလုတ်ကို မျက်နှာပြင်အဝေးကြီးဆီ ပြေးစေမယ်
+function runAway() {
+
+  const margin = 12;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+  const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+
+  const minX = margin;
+  const minY = margin;
+
+  const oldX = noBtn.getBoundingClientRect().left;
+  const oldY = noBtn.getBoundingClientRect().top;
+
+  let newX, newY;
+  let attempts = 0;
+
+  do {
+    newX = minX + Math.random() * Math.max(0, maxX - minX);
+    newY = minY + Math.random() * Math.max(0, maxY - minY);
+    attempts++;
+  } while (
+    Math.hypot(newX - oldX, newY - oldY) <
+    Math.min(180, Math.min(maxX - minX, maxY - minY) * 0.55)
+    && attempts < 30
+  );
+
+  noBtn.style.left = newX + "px";
+  noBtn.style.top = newY + "px";
+}
+
+// ထိဖို့ကြိုးစားတာနဲ့ အဝေးကို ပြေးမယ်
+noBtn.addEventListener("pointerdown", function(e) {
+  e.preventDefault();
+  runAway();
+});
+
+noBtn.addEventListener("pointerenter", function() {
+  runAway();
+});
+
+// မျက်နှာပြင်အရွယ်ပြောင်းရင် ပြန်နေရာချမယ်
+window.addEventListener("resize", runAway);
+
+// မငြင်းဘူးကို နှိပ်ရင် Live အဖြေပို့မယ်
+yesBtn.addEventListener("click", function() {
+
   db.ref(room + "/answer").set({
-    choice: choice,
+    choice: "yes",
     updatedAt: Date.now()
   }).catch(error => {
     status.textContent = "အဖြေမပို့နိုင်ပါ: " + error.message;
   });
-}
 
-function runAway() {
-  const maxX = area.clientWidth - noBtn.offsetWidth;
-  const maxY = area.clientHeight - noBtn.offsetHeight;
-
-  noBtn.style.left = Math.random() * Math.max(0, maxX) + "px";
-  noBtn.style.top = Math.random() * Math.max(0, maxY) + "px";
-}
-
-noBtn.addEventListener("pointerenter", runAway);
-
-noBtn.addEventListener("touchstart", function(e) {
-  e.preventDefault();
-  runAway();
-}, {passive:false});
-
-noBtn.addEventListener("click", function() {
-  sendAnswer("no");
-  runAway();
 });
 
-yesBtn.addEventListener("click", function() {
-  sendAnswer("yes");
-});
-
+// Firebase ချိတ်ဆက်မယ်
 firebase.auth().signInAnonymously()
 .then(() => {
+
   status.textContent = "Live ချိတ်ဆက်ပြီးပါပြီ ❤️";
+
   yesBtn.disabled = false;
   noBtn.disabled = false;
 
   db.ref(room + "/answer").on("value", snapshot => {
+
     const data = snapshot.val();
 
     if (!data) {
       answer.textContent = "အဖြေကို စောင့်နေပါတယ် 💗";
-    } else if (data.choice === "yes") {
-      answer.textContent = "မငြင်းဘူးလို့ ဖြေထားပါတယ် ❤️🥰";
-    } else if (data.choice === "no") {
+    }
+
+    else if (data.choice === "yes") {
+      answer.textContent =
+        "ဒါဆို ကိုယ်နဲ့မင်းနဲ့ ရည်းစားတွေ ဖြစ်သွားပြီနော် 🥰😘💗";
+    }
+
+    else if (data.choice === "no") {
       answer.textContent = "ငြင်းတယ်လို့ ဖြေထားပါတယ် 🙄";
     }
+
   }, error => {
     status.textContent = "ဖတ်လို့မရပါ: " + error.message;
   });
+
 })
 .catch(error => {
-  status.textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ: " + error.message;
+  status.textContent =
+    "ချိတ်ဆက်မှု မအောင်မြင်ပါ: " + error.message;
 });
-</script>
 
+</script>
 </body>
 </html>
