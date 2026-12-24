@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ချစ်လား ❤️</title>
+<title>ကိုယ့်ကို ချစ်လား ❤️</title>
 
 <style>
 * {
@@ -32,11 +32,19 @@ body {
   background: white;
   border-radius: 30px;
   box-shadow: 0 8px 25px #d66a8b55;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .heart {
-  font-size: 70px;
+  font-size: 75px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.15); }
 }
 
 h1 {
@@ -50,8 +58,9 @@ p {
 
 .playarea {
   position: relative;
+  width: 100%;
   height: 150px;
-  margin-top: 25px;
+  margin-top: 20px;
 }
 
 button {
@@ -70,7 +79,6 @@ button {
   top: 10px;
   background: #ff4081;
   color: white;
-  z-index: 2;
 }
 
 .no {
@@ -80,34 +88,41 @@ button {
   background: #eee;
   color: #555;
   z-index: 10;
-  transition:
-    left 0.16s ease-out,
-    top 0.16s ease-out;
+  transition: left .16s, top .16s;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: .5;
 }
 
-#answer {
-  margin-top: 45px;
-  font-size: 21px;
+#page2 {
+  display: none;
+}
+
+.love-message {
+  font-size: 27px;
+  line-height: 1.9;
+  color: #d41465;
   font-weight: bold;
-  line-height: 1.8;
-  min-height: 90px;
+}
+
+.love-sub {
+  font-size: 20px;
+  color: #ff4081;
 }
 
 #status {
+  font-size: 13px;
+  color: #999;
   margin-top: 20px;
-  font-size: 14px;
-  color: #777;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<!-- ပထမစာမျက်နှာ -->
+<div class="card" id="page1">
 
   <div class="heart">❤️</div>
 
@@ -121,16 +136,34 @@ button:disabled {
     </button>
   </div>
 
-  <div id="answer">
-    အဖြေကို စောင့်နေပါတယ် 💗
-  </div>
-
-  <div id="status">
-    ချိတ်ဆက်နေပါတယ်...
-  </div>
+  <div id="status">ချိတ်ဆက်နေပါတယ်...</div>
 
 </div>
 
+<!-- ဒုတိယစာမျက်နှာ -->
+<div class="card" id="page2">
+
+  <div class="heart">💖</div>
+
+  <div class="love-message">
+    ဒါဆို ကိုယ်နဲ့မင်းနဲ့ ရည်းစားတွေ ဖြစ်သွားပြီနော်
+  </div>
+
+  <div class="love-sub">
+    🥰😘💗
+  </div>
+
+  <p>ကိုယ် မင်းကို အရမ်းချစ်တယ်နော် ❤️</p>
+
+  <div style="font-size:55px">
+    💑💕
+  </div>
+
+  <div id="status2">Live ချိတ်ဆက်ပြီးပါပြီ ❤️</div>
+
+</div>
+
+<!-- ပြေးမယ့်ခလုတ် -->
 <button class="no" id="noBtn" disabled>
   ငြင်းတယ်
 </button>
@@ -157,66 +190,64 @@ const room = "loveRooms/love-7f3c9a2e";
 
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
-const answer = document.getElementById("answer");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
 const status = document.getElementById("status");
 
-// ခလုတ်ကို မျက်နှာပြင်အဝေးကြီးဆီ ပြေးစေမယ်
-function runAway() {
+function showPage2() {
+  page1.style.display = "none";
+  page2.style.display = "flex";
+  noBtn.style.display = "none";
+}
 
+// ငြင်းတယ်ခလုတ်ကို မျက်နှာပြင်တစ်ခုလုံးမှာ ပြေးစေမယ်
+function runAway() {
   const margin = 12;
 
   const maxX = window.innerWidth - noBtn.offsetWidth - margin;
   const maxY = window.innerHeight - noBtn.offsetHeight - margin;
 
-  const minX = margin;
-  const minY = margin;
+  const old = noBtn.getBoundingClientRect();
 
-  const oldX = noBtn.getBoundingClientRect().left;
-  const oldY = noBtn.getBoundingClientRect().top;
-
-  let newX, newY;
+  let x, y;
   let attempts = 0;
 
   do {
-    newX = minX + Math.random() * Math.max(0, maxX - minX);
-    newY = minY + Math.random() * Math.max(0, maxY - minY);
+    x = margin + Math.random() * Math.max(0, maxX - margin);
+    y = margin + Math.random() * Math.max(0, maxY - margin);
     attempts++;
   } while (
-    Math.hypot(newX - oldX, newY - oldY) <
-    Math.min(180, Math.min(maxX - minX, maxY - minY) * 0.55)
-    && attempts < 30
+    Math.hypot(x - old.left, y - old.top) < 180 &&
+    attempts < 30
   );
 
-  noBtn.style.left = newX + "px";
-  noBtn.style.top = newY + "px";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
 }
 
-// ထိဖို့ကြိုးစားတာနဲ့ အဝေးကို ပြေးမယ်
 noBtn.addEventListener("pointerdown", function(e) {
   e.preventDefault();
   runAway();
 });
 
-noBtn.addEventListener("pointerenter", function() {
-  runAway();
-});
+noBtn.addEventListener("pointerenter", runAway);
 
-// မျက်နှာပြင်အရွယ်ပြောင်းရင် ပြန်နေရာချမယ်
 window.addEventListener("resize", runAway);
 
-// မငြင်းဘူးကို နှိပ်ရင် Live အဖြေပို့မယ်
+// မငြင်းဘူးကို နှိပ်ရင် Firebase မှာ သိမ်းမယ်
 yesBtn.addEventListener("click", function() {
+  yesBtn.disabled = true;
 
   db.ref(room + "/answer").set({
     choice: "yes",
     updatedAt: Date.now()
   }).catch(error => {
+    yesBtn.disabled = false;
     status.textContent = "အဖြေမပို့နိုင်ပါ: " + error.message;
   });
-
 });
 
-// Firebase ချိတ်ဆက်မယ်
+// Firebase ချိတ်ဆက်ခြင်း
 firebase.auth().signInAnonymously()
 .then(() => {
 
@@ -225,21 +256,13 @@ firebase.auth().signInAnonymously()
   yesBtn.disabled = false;
   noBtn.disabled = false;
 
+  // ဖုန်းနှစ်လုံးလုံးမှာ အဖြေကို စောင့်ကြည့်မယ်
   db.ref(room + "/answer").on("value", snapshot => {
 
     const data = snapshot.val();
 
-    if (!data) {
-      answer.textContent = "အဖြေကို စောင့်နေပါတယ် 💗";
-    }
-
-    else if (data.choice === "yes") {
-      answer.textContent =
-        "ဒါဆို ကိုယ်နဲ့မင်းနဲ့ ရည်းစားတွေ ဖြစ်သွားပြီနော် 🥰😘💗";
-    }
-
-    else if (data.choice === "no") {
-      answer.textContent = "ငြင်းတယ်လို့ ဖြေထားပါတယ် 🙄";
+    if (data && data.choice === "yes") {
+      showPage2();
     }
 
   }, error => {
@@ -251,7 +274,7 @@ firebase.auth().signInAnonymously()
   status.textContent =
     "ချိတ်ဆက်မှု မအောင်မြင်ပါ: " + error.message;
 });
-
 </script>
+
 </body>
 </html>
