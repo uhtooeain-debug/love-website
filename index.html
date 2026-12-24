@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -7,274 +6,277 @@
 <title>ချစ်လား ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ padding:18px 0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:sans-serif;
+ text-align:center;
+ background:linear-gradient(135deg,#ffb6c9,#ffe1eb);
+ color:#a00045;
+ overflow:hidden;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: sans-serif;
-  text-align: center;
-  background: linear-gradient(135deg,#ffb6c9,#ffe1eb);
-  color: #a00045;
-  overflow: hidden;
+.card{
+ width:92%;
+ max-width:390px;
+ min-height:560px;
+ padding:30px 18px;
+ background:white;
+ border-radius:30px;
+ box-shadow:0 8px 25px #d66a8b55;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
 }
 
-.card {
-  width: 92%;
-  max-width: 390px;
-  min-height: 580px;
-  padding: 30px 18px;
-  background: white;
-  border-radius: 30px;
-  box-shadow: 0 8px 25px #d66a8b55;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.heart{
+ font-size:75px;
+ animation:beat 1s infinite;
 }
 
-.heart {
-  font-size: 75px;
-  animation: beat 1s infinite;
+@keyframes beat{
+ 50%{transform:scale(1.15)}
 }
 
-@keyframes beat {
-  50% { transform: scale(1.15); }
+h1{
+ font-size:24px;
+ line-height:1.8;
 }
 
-h1 {
-  font-size: 24px;
-  line-height: 1.8;
+p{font-size:17px}
+
+.buttons{
+ display:flex;
+ flex-direction:row;
+ justify-content:center;
+ align-items:center;
+ gap:6px;
+ width:100%;
+ margin-top:25px;
+ min-height:70px;
 }
 
-p {
-  font-size: 17px;
+button{
+ border:0;
+ border-radius:35px;
+ padding:14px 17px;
+ font-size:17px;
+ font-weight:bold;
+ white-space:nowrap;
+ cursor:pointer;
+ touch-action:manipulation;
 }
 
-.buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-  margin-top: 25px;
-  min-height: 65px;
+.yes{
+ background:#ff4081;
+ color:white;
+ flex:0 0 auto;
 }
 
-button {
-  border: 0;
-  border-radius: 35px;
-  padding: 15px 22px;
-  font-size: 18px;
-  font-weight: bold;
-  white-space: nowrap;
-  cursor: pointer;
-  touch-action: manipulation;
+.no{
+ background:#eee;
+ color:#555;
+ flex:0 0 auto;
+ position:relative;
+ z-index:10;
+ transition:left .16s ease-out,top .16s ease-out;
 }
 
-.yes {
-  background: #ff4081;
-  color: white;
-  position: relative;
+button:disabled{opacity:.5}
+
+#page2{display:none}
+
+.love-message{
+ font-size:27px;
+ line-height:1.9;
+ color:#d41465;
+ font-weight:bold;
 }
 
-.no {
-  background: #eee;
-  color: #555;
-  position: relative;
+.love-sub{
+ font-size:27px;
+ margin-top:15px;
 }
 
-button:disabled {
-  opacity: .5;
-}
-
-#page2 {
-  display: none;
-}
-
-.love-message {
-  font-size: 27px;
-  line-height: 1.9;
-  color: #d41465;
-  font-weight: bold;
-}
-
-.love-sub {
-  font-size: 25px;
-  margin-top: 15px;
-}
-
-#status, #status2 {
-  font-size: 13px;
-  color: #999;
-  margin-top: 25px;
+#status,#status2{
+ font-size:13px;
+ color:#999;
+ margin-top:25px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- ပထမစာမျက်နှာ -->
 <div class="card" id="page1">
 
-  <div class="heart">❤️</div>
+ <div class="heart">❤️</div>
 
-  <h1>ဟိတ်ကောင်မလေး ချစ်တယ်ပြောရင် ငြင်းမှာလား?</h1>
+ <h1>ဟိတ်ကောင်မလေး ချစ်တယ်ပြောရင် ငြင်းမှာလား?</h1>
 
-  <p>အမှန်အတိုင်း ဖြေပေးနော် 🥺❤️</p>
+ <p>အမှန်အတိုင်း ဖြေပေးနော် 🥺❤️</p>
 
-  <div class="buttons">
-    <button class="yes" id="yesBtn" disabled>
-      မငြင်းဘူး
-    </button>
+ <div class="buttons" id="buttons">
+  <button class="yes" id="yesBtn" disabled>မငြင်းဘူး</button>
+  <button class="no" id="noBtn" disabled>ငြင်းတယ်</button>
+ </div>
 
-    <button class="no" id="noBtn" disabled>
-      ငြင်းတယ်
-    </button>
-  </div>
-
-  <div id="status">ချိတ်ဆက်နေပါတယ်...</div>
+ <div id="status">ချိတ်ဆက်နေပါတယ်...</div>
 
 </div>
 
-<!-- ဒုတိယစာမျက်နှာ -->
+
 <div class="card" id="page2">
 
-  <div class="heart">💖</div>
+ <div class="heart">💖</div>
 
-  <div class="love-message">
-    ဒါဆို ကိုယ်နဲ့မင်းနဲ့ ရည်းစားတွေ ဖြစ်သွားပြီနော်
-  </div>
+ <div class="love-message">
+  ဒါဆို ကိုယ်နဲ့မင်းနဲ့ ရည်းစားတွေ ဖြစ်သွားပြီနော်
+ </div>
 
-  <div class="love-sub">
-    🥰😘💗
-  </div>
+ <div class="love-sub">🥰😘💗</div>
 
-  <p>ကိုယ် မင်းကို အရမ်းချစ်တယ်နော် ❤️</p>
+ <p>ကိုယ် မင်းကို အရမ်းချစ်တယ်နော် ❤️</p>
 
-  <div style="font-size:55px">
-    💑💕
-  </div>
+ <div style="font-size:55px">💑💕</div>
 
-  <div id="status2">Live ချိတ်ဆက်ပြီးပါပြီ ❤️</div>
+ <div id="status2">Live ချိတ်ဆက်ပြီးပါပြီ ❤️</div>
 
 </div>
+
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDxGqFhoimEcdTQHBWujqEYK1bsV5riUf8",
-  authDomain: "love-website-2511c.firebaseapp.com",
-  databaseURL: "https://love-website-2511c-default-rtdb.firebaseio.com",
-  projectId: "love-website-2511c",
-  storageBucket: "love-website-2511c.firebasestorage.app",
-  messagingSenderId: "148312824111",
-  appId: "1:148312824111:web:6a0ea6d72d016ff58da9da"
+
+const firebaseConfig={
+ apiKey:"AIzaSyDxGqFhoimEcdTQHBWujqEYK1bsV5riUf8",
+ authDomain:"love-website-2511c.firebaseapp.com",
+ databaseURL:"https://love-website-2511c-default-rtdb.firebaseio.com",
+ projectId:"love-website-2511c",
+ storageBucket:"love-website-2511c.firebasestorage.app",
+ messagingSenderId:"148312824111",
+ appId:"1:148312824111:web:6a0ea6d72d016ff58da9da"
 };
 
 firebase.initializeApp(firebaseConfig);
 
-const db = firebase.database();
-const room = "loveRooms/love-7f3c9a2e";
+const db=firebase.database();
 
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
-const page1 = document.getElementById("page1");
-const page2 = document.getElementById("page2");
-const status = document.getElementById("status");
+const room="loveRooms/love-7f3c9a2e";
 
-function showPage2() {
-  page1.style.display = "none";
-  page2.style.display = "flex";
-  noBtn.style.display = "none";
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const statusText=document.getElementById("status");
+
+function showPage2(){
+ page1.style.display="none";
+ page2.style.display="flex";
+ noBtn.style.display="none";
 }
 
-// ငြင်းတယ်ခလုတ်ကို မျက်နှာပြင်အဝေးကြီးဆီ ပြေးစေမယ်
-function runAway() {
-  const margin = 12;
+function runAway(){
 
-  const maxX = window.innerWidth - noBtn.offsetWidth - margin;
-  const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+ const margin=12;
 
-  const old = noBtn.getBoundingClientRect();
+ const maxX=Math.max(
+  margin,
+  window.innerWidth-noBtn.offsetWidth-margin
+ );
 
-  let x, y;
-  let attempts = 0;
+ const maxY=Math.max(
+  margin,
+  window.innerHeight-noBtn.offsetHeight-margin
+ );
 
-  do {
-    x = margin + Math.random() * Math.max(0, maxX - margin);
-    y = margin + Math.random() * Math.max(0, maxY - margin);
-    attempts++;
-  } while (
-    Math.hypot(x - old.left, y - old.top) < 180 &&
-    attempts < 30
-  );
+ const old=noBtn.getBoundingClientRect();
 
-  noBtn.style.position = "fixed";
-  noBtn.style.left = x + "px";
-  noBtn.style.top = y + "px";
-  noBtn.style.zIndex = "10";
+ let x=margin;
+ let y=margin;
+ let tries=0;
+
+ do{
+  x=margin+Math.random()*Math.max(0,maxX-margin);
+  y=margin+Math.random()*Math.max(0,maxY-margin);
+  tries++;
+ }
+ while(
+  Math.hypot(x-old.left,y-old.top)<170&&tries<40
+ );
+
+ noBtn.style.position="fixed";
+ noBtn.style.left=x+"px";
+ noBtn.style.top=y+"px";
+ noBtn.style.zIndex="100";
 }
 
-// ကွန်ပျူတာမှာ mouse နီးလာရင် ပြေးမယ်
-noBtn.addEventListener("pointerenter", function() {
-  runAway();
+noBtn.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ runAway();
 });
 
-// ဖုန်းမှာ လက်နဲ့ထိလိုက်တာနဲ့ ပြေးမယ်
-noBtn.addEventListener("pointerdown", function(e) {
-  e.preventDefault();
-  runAway();
+noBtn.addEventListener("pointerenter",e=>{
+ if(e.pointerType==="mouse")runAway();
 });
 
-// မငြင်းဘူးနှိပ်ရင် အဖြေပို့မယ်
-yesBtn.addEventListener("click", function() {
-  yesBtn.disabled = true;
+yesBtn.addEventListener("click",()=>{
 
-  db.ref(room + "/answer").set({
-    choice: "yes",
-    updatedAt: Date.now()
-  }).catch(error => {
-    yesBtn.disabled = false;
-    status.textContent = "အဖြေမပို့နိုင်ပါ: " + error.message;
-  });
+ yesBtn.disabled=true;
+
+ db.ref(room+"/answer").set({
+  choice:"yes",
+  updatedAt:Date.now()
+ }).catch(error=>{
+
+  yesBtn.disabled=false;
+
+  statusText.textContent=
+   "အဖြေမပို့နိုင်ပါ: "+error.message;
+
+ });
+
 });
 
-// Firebase Live ချိတ်ဆက်မယ်
-firebase.auth().signInAnonymously()
-.then(() => {
+firebase.auth().signInAnonymously().then(()=>{
 
-  status.textContent = "Live ချိတ်ဆက်ပြီးပါပြီ ❤️";
+ statusText.textContent="Live ချိတ်ဆက်ပြီးပါပြီ ❤️";
 
-  yesBtn.disabled = false;
-  noBtn.disabled = false;
+ yesBtn.disabled=false;
+ noBtn.disabled=false;
 
-  // ဖုန်းနှစ်လုံးစလုံးမှာ စာမျက်နှာပြောင်းမယ်
-  db.ref(room + "/answer").on("value", snapshot => {
+ db.ref(room+"/answer").on("value",snapshot=>{
 
-    const data = snapshot.val();
+  const data=snapshot.val();
 
-    if (data && data.choice === "yes") {
-      showPage2();
-    }
+  if(data&&data.choice==="yes"){
+   showPage2();
+  }
 
-  }, error => {
-    status.textContent = "ဖတ်လို့မရပါ: " + error.message;
-  });
+ },error=>{
 
-})
-.catch(error => {
-  status.textContent =
-    "ချိတ်ဆက်မှု မအောင်မြင်ပါ: " + error.message;
+  statusText.textContent=
+   "ဖတ်လို့မရပါ: "+error.message;
+
+ });
+
+}).catch(error=>{
+
+ statusText.textContent=
+  "ချိတ်ဆက်မှု မအောင်မြင်ပါ: "+error.message;
+
 });
+
 </script>
 
 </body>
